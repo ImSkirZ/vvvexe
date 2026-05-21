@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vexel Dashboard</title>
+  <script src="/config.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="eyebrow">Cloudflare Ready</p>
+        <h1>Vexel Dashboard</h1>
+        <p class="muted">Base web para controlar setup y runtime del bot.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Guilds</h2>
+          <button id="refresh-guilds" class="ghost">Refresh</button>
+        </div>
+        <div id="guild-list" class="guild-list"></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Runtime</p>
+          <h2 id="runtime-title">Cargando...</h2>
+          <p id="runtime-subtitle" class="muted">Esperando snapshot del bot.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="refresh-runtime" class="primary">Refresh Runtime</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h3>Setup Snapshot</h3>
+          <div id="snapshot-grid" class="snapshot-grid"></div>
+        </article>
+
+        <article class="card">
+          <h3>Quick Actions</h3>
+          <div class="action-grid">
+            <button data-action="sync-verification">Sync Verification</button>
+            <button data-action="sync-tickets">Sync Tickets</button>
+            <button data-action="sync-autoroles">Sync Autoroles</button>
+            <button data-action="sync-tempvc">Sync TempVC</button>
+            <button data-action="sweep-tempvc" class="danger">Sweep TempVC</button>
+          </div>
+          <p id="action-status" class="muted"></p>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h3>Prefix</h3>
+          <form id="prefix-form" class="stack">
+            <input id="prefix-input" maxlength="5" placeholder="!" />
+            <button class="primary" type="submit">Save Prefix</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h3>Welcome</h3>
+          <form id="welcome-form" class="stack">
+            <input id="welcome-channel" placeholder="channel id, #canal o nombre" />
+            <textarea id="welcome-message" rows="5" placeholder="Bienvenido/a {user} a {guild}!"></textarea>
+            <button class="primary" type="submit">Save Welcome</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h3>Guild Detail</h3>
+          <pre id="guild-json" class="json-block">{}</pre>
+        </article>
+        <article class="card">
+          <h3>Setup Detail</h3>
+          <pre id="setup-json" class="json-block">{}</pre>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
